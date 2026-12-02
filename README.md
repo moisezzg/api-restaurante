@@ -1,8 +1,4 @@
-# API Restaurante (FastAPI + sqlite3)
-
-Backend con base de datos SQLite local (archivo `restaurante.db`, se crea solo en la carpeta del proyecto).
-
-## Cómo correrlo
+# API Restaurante FastAPI + sqlite3
 
 ```bash
 python -m venv venv
@@ -12,33 +8,22 @@ pip install -r requirements.txt
 uvicorn app.main:app --reload
 ```
 
-Abre http://127.0.0.1:8000/docs para usar Swagger.
-
-## Orden recomendado para probar
-
-1. `POST /api/v1/espacios/` -> `{"nombre": "Terraza"}`
-2. `POST /api/v1/mesas/` -> `{"numero": 1, "espacio_id": 1}`
-3. `POST /api/v1/sillas/` -> `{"mesa_id": 1}`
-4. `POST /api/v1/platos/` y `POST /api/v1/trabajadores/`
-
-(El `id` no hace falta enviarlo: lo genera la base de datos.)
-
-## Estructura
+Se abre en http://127.0.0.1:8000/docs para el Swagger.
 
 ```
-restaurante/
+api-restaurante/
 ├── app/
-│   ├── main.py              # Punto de entrada: crea la app, tablas al arrancar, cierra la conexión al apagar
+│   ├── main.py              # entry
 │   ├── api/v1/
-│   │   ├── api.py           # Junta todos los routers de v1
-│   │   └── endpoints/       # Un archivo por recurso (platos, trabajadores, espacios, mesas, sillas)
-│   ├── core/config.py       # Configuración (lee .env)
+│   │   ├── api.py           # routers de v1
+│   │   └── endpoints/       # (platos, trabajadores, espacios, mesas, sillas)
+│   ├── core/config.py       # lee .env
 │   ├── db/
-│   │   ├── session.py       # CONEXION global (se abre una vez y vive hasta cerrar el programa)
-│   │   └── base.py          # Crea las tablas que no existan
-│   ├── models/              # Definición de cada tabla
-│   ├── schemas/             # Una clase por entidad (Pydantic)
-│   └── crud/                # Consultas SQL de cada entidad
+│   │   ├── session.py       # CONEXION global
+│   │   └── base.py          # crea las tablas que no existan (una sola vez)
+│   ├── models/              # definicion de cada tabla
+│   ├── schemas/             # clase por entidad (Pydantic)
+│   └── crud/                # consultas de cada entidad
 ├── .env / .env.example
 ├── requirements.txt
 └── README.md
